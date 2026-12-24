@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="24dp"
+    android:background="#F5F7FA">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Мой помощник"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#202124"
+        android:gravity="center"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Простое приложение для знакомства с Android"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:textColor="#5F6368"
+        android:layout_marginBottom="32dp" />
+
+    <EditText
+        android:id="@+id/nameInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Введите имя"
+        android:inputType="textPersonName"
+        android:singleLine="true"
+        android:padding="12dp" />
+
+    <Button
+        android:id="@+id/greetButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Поздороваться"
+        android:layout_marginTop="16dp" />
+
+    <TextView
+        android:id="@+id/resultText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="18sp"
+        android:textColor="#174EA6"
+        android:gravity="center"
+        android:padding="16dp"
+        android:layout_marginTop="16dp" />
+
+    <Button
+        android:id="@+id/clearButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Очистить"
+        android:layout_marginTop="8dp" />
+
+</LinearLayout>

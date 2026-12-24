@@ -1,0 +1,57 @@
+--- a/app/src/main/java/com/example/myhelper/MainActivity.java
++++ b/app/src/main/java/com/example/myhelper/MainActivity.java
+@@ -8,6 +8,9 @@
+ import android.widget.Toast;
+ 
+ import androidx.appcompat.app.AppCompatActivity;
++import java.text.SimpleDateFormat;
++import java.util.Date;
++import java.util.Locale;
+ 
+ public class MainActivity extends AppCompatActivity {
+ 
+@@ -15,6 +18,7 @@
+     private TextView resultText;
+     private Button greetButton;
+     private Button clearButton;
++    private int clicks;
+ 
+     @Override
+     protected void onCreate(Bundle savedInstanceState) {
+@@ -26,9 +30,25 @@
+         greetButton = findViewById(R.id.greetButton);
+         clearButton = findViewById(R.id.clearButton);
+ 
++        if (savedInstanceState != null) {
++            clicks = savedInstanceState.getInt("clicks", 0);
++        }
++
++        greetButton.setOnLongClickListener(new View.OnLongClickListener() {
++            @Override
++            public boolean onLongClick(View view) {
++                String date = new SimpleDateFormat("d MMMM yyyy", new Locale("ru"))
++                        .format(new Date());
++                Toast.makeText(MainActivity.this,
++                        date + "\nНажатий: " + clicks, Toast.LENGTH_LONG).show();
++                return true;
++            }
++        });
++
+         greetButton.setOnClickListener(new View.OnClickListener() {
+             @Override
+             public void onClick(View view) {
++                clicks++;
+                 String name = nameInput.getText()
+                         .toString()
+                         .trim();
+@@ -59,4 +79,10 @@
+             }
+         });
+     }
++
++    @Override
++    protected void onSaveInstanceState(Bundle outState) {
++        outState.putInt("clicks", clicks);
++        super.onSaveInstanceState(outState);
++    }
+ }
